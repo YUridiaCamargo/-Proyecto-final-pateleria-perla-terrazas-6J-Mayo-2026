@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "737421518944",
+    "project_id": "pasteleriabd",
+    "storage_bucket": "pasteleriabd.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:737421518944:android:d9aacefd1ff57f89e9fb05",
+        "android_client_info": {
+          "package_name": "com.pasteleria.pasteleria_pro"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCIW5bSoHeLZnI5iEheMop6Pqz5gh0dxSs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
