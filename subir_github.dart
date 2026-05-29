@@ -173,10 +173,10 @@ String _askForRemoteUrl() {
   while (true) {
     stdout.write('\n🌐 Ingresa la URL de tu repositorio de GitHub: \n(Ejemplo: https://github.com/tu-usuario/pasteleria_pro.git)\nURL: ');
     final url = stdin.readLineSync()?.trim() ?? '';
-    if (url.isNotEmpty && (url.startsWith('https://github.com/') || url.startsWith('git@github.com:'))) {
+    if (url.isNotEmpty && url.contains('github.com')) {
       return url;
     }
-    _printWarning('⚠️ URL inválida. Por favor, asegúrate de ingresar una URL válida de GitHub.');
+    _printWarning('⚠️ URL inválida. Por favor, asegúrate de ingresar una URL válida de GitHub (debe contener "github.com").');
   }
 }
 
