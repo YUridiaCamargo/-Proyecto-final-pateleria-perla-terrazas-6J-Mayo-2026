@@ -94,7 +94,7 @@ build/
     await Process.run('git', ['branch', '-M', 'main']);
 
     // 7. Configurar servidor remoto (origin)
-    final remoteCheck = await Process.run('git', ['remote', 'v']);
+    final remoteCheck = await Process.run('git', ['remote', '-v']);
     String remoteUrl = '';
 
     if (remoteCheck.stdout.toString().contains('origin')) {
@@ -127,6 +127,15 @@ build/
       final remoteAdd = await Process.run('git', ['remote', 'add', 'origin', remoteUrl]);
       if (remoteAdd.exitCode == 0) {
         print('✅ Repositorio remoto "origin" configurado como: $remoteUrl');
+      } else if (remoteAdd.stderr.toString().contains('already exists')) {
+        // Salvaguarda por si el check de arriba falló pero la rama remota existe
+        final remoteSet = await Process.run('git', ['remote', 'set-url', 'origin', remoteUrl]);
+        if (remoteSet.exitCode == 0) {
+          print('✅ Repositorio remoto "origin" actualizado a: $remoteUrl');
+        } else {
+          _printError('Error al reconfigurar el repositorio remoto: ${remoteSet.stderr}');
+          exit(1);
+        }
       } else {
         _printError('Error al configurar el repositorio remoto: ${remoteAdd.stderr}');
         exit(1);
